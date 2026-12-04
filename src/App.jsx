@@ -38,7 +38,7 @@ function App() {
   {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
-      <p>Cod produs: {products[0].id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
+      <p>Cod produs: {detail.id}</p><p>{detail.category} · Stoc: {detail.stock} buc.</p>
       <strong>{money(detail.price + 5)}</strong>
       <button disabled={!detail.stock} onClick={() => addToCart(detail)}>Adaugă în coș</button></article></> :
     <><h1>Papetărie</h1><Filters filters={filters} setFilters={setFilters}/>
