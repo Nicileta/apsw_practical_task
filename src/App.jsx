@@ -30,17 +30,18 @@ function App() {
   const [cart, setCart] = useState([]);
   const [cartMessage, setCartMessage] = useState('');
   const visible = selectProducts(products, filters);
+  
   function addToCart(product) {
-  const existingItem = cart.find(item => item.id === product.id);
-  const currentQuantity = existingItem ? existingItem.quantity : 0;
-
-  if (currentQuantity >= product.stock) {
-    setCartMessage('Nu mai există produse disponibile în stoc.');
-    return;
-  }
-
   setCart(current => {
     const existingItem = current.find(item => item.id === product.id);
+    const currentQuantity = existingItem ? existingItem.quantity : 0;
+
+    if (currentQuantity >= product.stock) {
+      setCartMessage('Nu mai există produse disponibile în stoc.');
+      return current;
+    }
+
+    setCartMessage(product.name + ' a fost adăugat în coș.');
 
     if (existingItem) {
       return current.map(item =>
@@ -52,9 +53,9 @@ function App() {
 
     return [...current, { id: product.id, quantity: 1 }];
   });
-
-  setCartMessage(product.name + ' a fost adăugat în coș.');
 }
+
+
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș (0)</button>
