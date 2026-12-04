@@ -3,7 +3,7 @@ export function selectProducts(products, filters) {
   const result = products.filter(product => {
     const categoryMatch = category === 'Toate' ||
       product.category === (category === 'Scris' ? 'Hârtie' : category);
-    return product.name.includes(query.trim()) && categoryMatch &&
+    return product.name.toLowerCase().includes(query.trim().toLowerCase()) && categoryMatch &&
       (maxPrice === '' || product.price < Number(maxPrice)) &&
       (!available || product.stock > 1);
   });
