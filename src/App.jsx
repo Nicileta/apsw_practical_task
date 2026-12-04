@@ -31,21 +31,35 @@ function App() {
   const [cartMessage, setCartMessage] = useState('');
   const visible = selectProducts(products, filters);
   function addToCart(product) {
-    setCart(current => {
-      const existingItem = current.find(item => item.id === product.id);
+  const existingItem = cart.find(item => item.id === product.id);
+  const currentQuantity = existingItem ? existingItem.quantity : 0;
 
-      if (existingItem) {
-        return current.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-        );
-      }
-      return [...current, { id: product.id, quantity: 1 }];
-    });
+  if (currentQuantity >= product.stock) {
+    setCartMessage('Nu mai există produse disponibile în stoc.');
+    return;
   }
+
+  setCart(current => {
+    const existingItem = current.find(item => item.id === product.id);
+
+    if (existingItem) {
+      return current.map(item =>
+        item.id === product.id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [...current, { id: product.id, quantity: 1 }];
+  });
+
+  setCartMessage(product.name + ' a fost adăugat în coș.');
+}
   return <><header><strong>Fila Studio</strong><nav>
     <button onClick={() => { setPage('catalog'); setDetail(null); }}>Catalog</button>
     <button onClick={() => setPage('cart')}>Coș (0)</button>
   </nav></header><main>
+  {cartMessage && <p role="status">{cartMessage}</p>}
   {page === 'cart' ? <><h1>Coșul meu</h1><p>Coșul este gol.</p></> :
     detail ? <><button onClick={() => setDetail(null)}>← Înapoi la catalog</button>
       <h1>{detail.name}</h1><article><div className="art">{detail.icon}</div>
