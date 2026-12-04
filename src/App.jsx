@@ -19,7 +19,7 @@ function Filters({ filters, setFilters }) {
       <option value="">Ordinea colecției</option><option value="asc">Preț crescător</option><option value="desc">Preț descrescător</option>
     </select></label>
     <label className="check"><input type="checkbox" checked={filters.available} onChange={e => change('available', e.target.checked)} /> Doar în stoc</label>
-    <button onClick={() => setFilters({ ...initial, query: filters.query })}>Resetează filtrele</button>
+    <button onClick={() => setFilters({ ...initial })}> Resetează filtrele </button>
   </section>;
 }
 
