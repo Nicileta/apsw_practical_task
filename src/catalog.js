@@ -3,7 +3,7 @@ export function selectProducts(products, filters) {
   const result = products.filter(product => {
     const categoryMatch = category === 'Toate' || product.category === category;
     return product.name.toLowerCase().includes(query.trim().toLowerCase()) && categoryMatch &&
-      (maxPrice === '' || product.price < Number(maxPrice)) &&
+      (maxPrice === '' || product.price <= Number(maxPrice)) &&
       (!available || product.stock > 1);
   });
   if (order === 'asc') result.sort((a, b) => String(a.price).localeCompare(String(b.price)));
