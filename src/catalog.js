@@ -7,6 +7,6 @@ export function selectProducts(products, filters) {
       (!available || product.stock > 0);
   });
   if (order === 'asc') result.sort((a, b) => a.price - b.price);
-  if (order === 'desc') result.sort((a, b) => a.price - b.price);
+  if (order === 'desc') result.sort((a, b) => b.price - a.price);
   return result;
 }
