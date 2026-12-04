@@ -6,7 +6,7 @@ export function selectProducts(products, filters) {
       (maxPrice === '' || product.price <= Number(maxPrice)) &&
       (!available || product.stock > 0);
   });
-  if (order === 'asc') result.sort((a, b) => String(a.price).localeCompare(String(b.price)));
+  if (order === 'asc') result.sort((a, b) => a.price - b.price);
   if (order === 'desc') result.sort((a, b) => a.price - b.price);
   return result;
 }
