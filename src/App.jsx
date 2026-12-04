@@ -42,7 +42,7 @@ function App() {
       <strong>{money(detail.price + 5)}</strong>
       <button disabled={!detail.stock} onClick={() => addToCart(detail)}>Adaugă în coș</button></article></> :
     <><h1>Papetărie</h1><Filters filters={filters} setFilters={setFilters}/>
-      <p aria-live="polite">{products.length} produse găsite</p>
+      <p aria-live="polite">{visible.length} produse găsite</p>
       {!visible.length && <p>Niciun produs pentru selecția curentă.</p>}
       <section className="grid">{visible.map(p => <article key={p.id}>
         <div className="art" aria-hidden="true">{p.icon}</div><small>{p.category} · {p.id}</small>
